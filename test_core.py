@@ -24,3 +24,8 @@ class TestCore(unittest.TestCase):
     def test_mismatch(self):
         with self.assertRaises(ValueError):
             tool.edge_masks(np.zeros((2,2)),np.zeros((2,3)))
+
+    def test_invalid_nonedge_sum(self):
+        _, _, ratio, reason = tool.nonedge_metrics(2, 9, 9, 3, 8, 9)
+        self.assertTrue(np.isnan(ratio))
+        self.assertEqual(reason.item(), 'invalid_source_pixels')
